@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TUS kartları</title>
+<meta name="theme-color" content="#F3EFE6">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="TUS kartları">
+<style>
+:root{--paper:#F3EFE6;--card:#FCFAF6;--ink:#141310;--ink2:#4A463D;--line:#CFC6B4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#1E1C19;--card:#2B2925;--ink:#F1ECE2;--ink2:#C9C2B4;--line:#45413A;color-scheme:dark}}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body.wait main{visibility:hidden}
+main{max-width:440px;margin:0 auto;padding:calc(32px + env(safe-area-inset-top,0px)) 22px calc(32px + env(safe-area-inset-bottom,0px))}
+img.ic{width:96px;height:96px;border-radius:22px;display:block}
+h1{font-size:28px;margin:18px 0 6px;letter-spacing:-.01em}
+p{line-height:1.55;margin:0 0 14px;color:var(--ink2)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.st b{display:block;margin-bottom:3px;color:var(--ink)}
+.st span{color:var(--ink2);font-size:15px;line-height:1.5}
+a.go{display:block;text-align:center;margin:20px 0 14px;padding:15px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;font-size:17px}
+small{color:var(--ink2);font-size:13px;line-height:1.5;display:block}
+</style>
+</head>
+<body class="wait">
+<main>
+<img class="ic" src="icon-512.png" alt="">
+<h1>TUS kartları</h1>
+<p>Bu sayfayı ana ekrana ekle. Sonra simgeye dokunduğunda kartların doğrudan açılır.</p>
+<div class="st"><b>Firefox</b><span>Sağ üstteki menü (⋮) → “Ana ekrana ekle”</span></div>
+<div class="st"><b>Chrome</b><span>Menü (⋮) → “Ana ekrana ekle” → “Kısayol oluştur”</span></div>
+<div class="st"><b>iPhone, Safari</b><span>Paylaş düğmesi → “Ana Ekrana Ekle”</span></div>
+<a class="go" id="go" href="https://claude.ai/artifact/XX8r9GjtrcpThtTbivbBtK">Kartları şimdi aç</a>
+<small>Bundan sonra bu adresi açtığında doğrudan kartlara gidersin. Bu ekranı yeniden görmek için adresin sonuna <b>?kur</b> ekle.</small>
+</main>
+<script>
+(function(){
+  var HEDEF='https://claude.ai/artifact/XX8r9GjtrcpThtTbivbBtK';
+  var kur=/[?&]kur(\b|=|&|$)/.test(location.search);
+  var ilk=false;
+  try{ilk=!localStorage.getItem('tk_kuruldu');localStorage.setItem('tk_kuruldu','1')}catch(e){ilk=false}
+  if(!kur&&!ilk){location.replace(HEDEF);return}
+  document.body.classList.remove('wait');
+})();
+</script>
+<noscript><style>body.wait main{visibility:visible}</style></noscript>
+</body>
+</html>
