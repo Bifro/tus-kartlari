@@ -131,6 +131,13 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--bd);outline-
 .mt{margin-top:6px}
 .end{margin-top:auto}
 .isr{background:linear-gradient(transparent 52%,rgba(255,240,0,.72) 52%,rgba(255,240,0,.72) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;margin:0 -2px}
+.tl{position:relative;display:flex;flex-direction:column;gap:11px;padding:4px 0}
+.tl:before{content:"";position:absolute;left:78px;top:14px;bottom:14px;width:3px;background:var(--line);border-radius:3px}
+.tl .ti{background:none;display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:28px;position:relative;align-items:start;--c:var(--bb)}
+.tl .ti.V{--c:var(--vb)}.tl .ti.G{--c:var(--gb)}.tl .ti.P{--c:var(--pb)}.tl .ti.T{--c:var(--tb)}.tl .ti.A{--c:var(--ab)}.tl .ti.R{--c:var(--rb)}
+.tl .ti:before{content:"";position:absolute;left:72px;top:7px;width:15px;height:15px;border-radius:50%;box-sizing:border-box;border:2.5px solid var(--ink);background:var(--c)}
+.tl .tw{background:var(--c);border-radius:9px;padding:4px;font-weight:700;font-size:.86em;text-align:center;line-height:1.25}
+.tl .tc ul,.tl .tc .u2{margin:0}
 .ek{display:inline-block;font-size:.7em;font-weight:500;border:1px solid var(--ink2);border-radius:6px;padding:0 5px;margin-left:5px;background:var(--paper2);vertical-align:middle;line-height:1.5}
 .tile{background:var(--paper2);color:var(--ink);border-radius:10px;padding:8px 10px;min-width:0;overflow-wrap:anywhere}
 .tile small{display:block;font-size:.78em;color:var(--ink2);margin-top:1px}
